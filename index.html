@@ -187,6 +187,16 @@
   .done h3{color:#fff;font-size:22px}
   .done p{color:#D5D9DD;margin-top:8px;font-size:15.5px}
   .done a{color:var(--accent-bright)}
+  .formfold{margin-top:clamp(22px,3vw,30px);border:1px solid var(--deep-line);border-radius:12px;overflow:hidden}
+  .formfold summary{list-style:none}
+  .formfold summary::-webkit-details-marker{display:none}
+  .foldtoggle{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;padding:16px 20px;font-weight:600;font-size:15.5px;color:#fff}
+  .foldtoggle:hover{background:rgba(224,154,99,.06)}
+  .foldtoggle svg{width:20px;height:20px;color:var(--accent-bright);flex:0 0 auto;transition:transform .2s ease}
+  .formfold[open] .foldtoggle svg{transform:rotate(180deg)}
+  .formfold[open] .foldtoggle{border-bottom:1px solid var(--deep-line)}
+  .foldbody{padding:18px 20px 24px}
+  .foldbody #intake{margin-top:4px}
 </style>
 </head>
 <body>
@@ -425,6 +435,9 @@
         <p><b>No cost to you.</b> Our consulting and contractor placement is free to the general contractor, owner, or design firm.</p>
       </div>
 
+      <details class="formfold">
+        <summary class="foldtoggle"><span>Rather use a form? Send your project details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="foldbody">
       <form id="intake" novalidate>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <input type="hidden" name="_subject" value="New project inquiry from cenlowelectric.com">
@@ -529,6 +542,8 @@
         <h3 id="donemsg">Thanks. We will be in touch.</h3>
         <p>Your project details are on their way. If you do not hear back within one business day, email <a href="mailto:CharlesEnlowJr@cenlowelectric.com">CharlesEnlowJr@cenlowelectric.com</a>.</p>
       </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -537,7 +552,6 @@
 <footer>
   <div class="wrap">
     <span class="brand"><img class="mark" src="cei-logo-dark.png" alt="CEi logo"><span class="name" style="color:var(--deep-ink)">CENLOW <b>ELECTRIC</b></span></span>
-    <a class="flink" href="#contact">Start a project</a>
     <a class="flink" href="https://www.linkedin.com/company/143907600/" target="_blank" rel="noopener">LinkedIn</a>
     <span class="legal">Cenlow Electric, Inc. · Arkansas unrestricted commercial contractor · Bonded &amp; insured · 100% Native American owned, Quapaw Nation · © 2026</span>
   </div>
