@@ -161,6 +161,32 @@
   .btn-primary:hover{background:linear-gradient(180deg,#E3A766 0%,#AC6530 100%)}
   .navlinks a.contact{background:linear-gradient(180deg,#B4702F 0%,#71391A 100%);color:#fff;-webkit-text-fill-color:#fff}
   .navlinks a.contact:hover{background:linear-gradient(180deg,#C5853C 0%,#814525 100%)}
+
+  /* intake form */
+  .nocost{display:flex;gap:11px;align-items:flex-start;margin:26px 0 0;padding:14px 16px;border:1px solid var(--deep-line);border-left:3px solid var(--accent-bright);border-radius:10px;background:rgba(224,154,99,.06);max-width:64ch}
+  .nocost svg{flex:0 0 auto;width:20px;height:20px;color:var(--accent-bright);margin-top:2px}
+  .nocost p{font-size:14.5px;color:#E7EAED}
+  .nocost b{color:#fff}
+  #intake{margin-top:clamp(26px,4vw,38px)}
+  .ifgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 20px}
+  @media (max-width:680px){.ifgrid{grid-template-columns:1fr}}
+  #intake .field{display:flex;flex-direction:column;gap:7px}
+  #intake .field.full{grid-column:1 / -1}
+  #intake label{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--deep-muted)}
+  #intake label .req{color:var(--accent-bright)}
+  #intake input,#intake select,#intake textarea{font-family:"IBM Plex Sans",sans-serif;font-size:15.5px;color:var(--ink);background:var(--surface);border:1px solid var(--deep-line);border-radius:9px;padding:12px 13px;width:100%;transition:border-color .15s ease,box-shadow .15s ease}
+  #intake select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235C646D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 13px center;padding-right:38px}
+  #intake textarea{min-height:120px;resize:vertical}
+  #intake input:focus,#intake select:focus,#intake textarea:focus{outline:none;border-color:var(--accent-bright);box-shadow:0 0 0 3px rgba(224,154,99,.25)}
+  #intake input.err,#intake select.err,#intake textarea.err{border-color:#E4786B;box-shadow:0 0 0 3px rgba(228,120,107,.2)}
+  #intake .submitrow{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  #intake .submitrow .note{font-size:13px;color:var(--deep-muted);font-family:"IBM Plex Mono",monospace;letter-spacing:.03em}
+  .done{display:none;margin-top:clamp(26px,4vw,38px);padding:30px;border:1px solid var(--deep-line);border-radius:14px;background:var(--deep-2)}
+  .done.show{display:block}
+  .done .ic{width:46px;height:46px;border-radius:50%;background:rgba(224,154,99,.16);display:flex;align-items:center;justify-content:center;color:var(--accent-bright);margin-bottom:14px}
+  .done h3{color:#fff;font-size:22px}
+  .done p{color:#D5D9DD;margin-top:8px;font-size:15.5px}
+  .done a{color:var(--accent-bright)}
 </style>
 </head>
 <body>
@@ -393,6 +419,116 @@
           <div class="cline"><span class="k">Based in</span><a class="v" href="https://www.google.com/maps/place/Fayetteville,+AR" target="_blank" rel="noopener">Fayetteville, Arkansas</a></div>
         </div>
       </div>
+
+      <div class="nocost">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.2 2.2L15.5 9.5"/></svg>
+        <p><b>No cost to you.</b> Our consulting and contractor placement is free to the general contractor, owner, or design firm.</p>
+      </div>
+
+      <form id="intake" novalidate>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <input type="hidden" name="_subject" value="New project inquiry from cenlowelectric.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="ifgrid">
+          <div class="field">
+            <label for="role">I am a <span class="req">*</span></label>
+            <select id="role" name="I am a" required>
+              <option value="" disabled selected>Select one</option>
+              <option>General contractor</option>
+              <option>Owner or developer</option>
+              <option>Design or engineering firm</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="need">What do you need <span class="req">*</span></label>
+            <select id="need" name="What they need" required>
+              <option value="" disabled selected>Select one</option>
+              <option>Vetted electrical contractor placement</option>
+              <option>Electrical design consulting</option>
+              <option>Equipment procurement &amp; lead time help</option>
+              <option>Owner's electrical representative</option>
+              <option>Not sure, let's talk</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ptype">Project type <span class="req">*</span></label>
+            <select id="ptype" name="Project type" required>
+              <option value="" disabled selected>Select one</option>
+              <option>Data center</option>
+              <option>Food or industrial processing</option>
+              <option>Manufacturing plant</option>
+              <option>Commercial</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="state">Project location <span class="req">*</span></label>
+            <select id="state" name="Project location" required>
+              <option value="" disabled selected>Select state</option>
+              <option>Arkansas</option>
+              <option>Oklahoma</option>
+              <option>Missouri</option>
+              <option>Kansas</option>
+              <option>Texas</option>
+              <option>Other / multiple</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timeline">Timeline <span class="req">*</span></label>
+            <select id="timeline" name="Timeline" required>
+              <option value="" disabled selected>Select one</option>
+              <option>Bidding now</option>
+              <option>1 to 3 months</option>
+              <option>3 to 6 months</option>
+              <option>6 or more months</option>
+              <option>Planning stage</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">Approximate electrical budget</label>
+            <select id="budget" name="Approximate budget">
+              <option value="" disabled selected>Optional</option>
+              <option>Under $500K</option>
+              <option>$500K to $2M</option>
+              <option>$2M to $10M</option>
+              <option>$10M or more</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="name">Name <span class="req">*</span></label>
+            <input id="name" name="Name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="company">Company <span class="req">*</span></label>
+            <input id="company" name="Company" type="text" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="Email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="Phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field full">
+            <label for="details">Project details</label>
+            <textarea id="details" name="Project details" placeholder="Scope, site, and the date you need power."></textarea>
+          </div>
+        </div>
+        <div class="submitrow">
+          <button class="btn btn-primary" type="submit">Send project details</button>
+          <span class="note">We reply within one business day.</span>
+        </div>
+      </form>
+
+      <div class="done" id="done" role="status" aria-live="polite">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></div>
+        <h3 id="donemsg">Thanks. We will be in touch.</h3>
+        <p>Your project details are on their way. If you do not hear back within one business day, email <a href="mailto:CharlesEnlowJr@cenlowelectric.com">CharlesEnlowJr@cenlowelectric.com</a>.</p>
+      </div>
     </div>
   </section>
 
@@ -401,6 +537,7 @@
 <footer>
   <div class="wrap">
     <span class="brand"><img class="mark" src="cei-logo-dark.png" alt="CEi logo"><span class="name" style="color:var(--deep-ink)">CENLOW <b>ELECTRIC</b></span></span>
+    <a class="flink" href="#contact">Start a project</a>
     <a class="flink" href="https://www.linkedin.com/company/143907600/" target="_blank" rel="noopener">LinkedIn</a>
     <span class="legal">Cenlow Electric, Inc. · Arkansas unrestricted commercial contractor · Bonded &amp; insured · 100% Native American owned, Quapaw Nation · © 2026</span>
   </div>
@@ -413,6 +550,46 @@
   document.querySelectorAll('.copylink').forEach(function(el){
     el.addEventListener('click',function(e){e.preventDefault();copy(el);});
     el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();copy(el);}});
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var form=document.getElementById('intake');
+  if(!form)return;
+  var done=document.getElementById('done');
+  var msg=document.getElementById('donemsg');
+  var btn=form.querySelector('button[type=submit]');
+  function clearErr(el){el.classList.remove('err');}
+  Array.prototype.forEach.call(form.querySelectorAll('input,select,textarea'),function(el){
+    el.addEventListener('input',function(){clearErr(el);});
+    el.addEventListener('change',function(){clearErr(el);});
+  });
+  function serialize(f){var o={};Array.prototype.forEach.call(f.elements,function(el){if(!el.name||el.name==='_honey')return;o[el.name]=el.value;});return o;}
+  function show(first){
+    msg.textContent = first ? ('Thanks, '+first+'. We will be in touch.') : 'Thanks. We will be in touch.';
+    form.style.display='none';
+    done.classList.add('show');
+    done.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var honey=form.querySelector('[name="_honey"]');
+    if(honey&&honey.value){return;}
+    var ok=true, firstBad=null;
+    Array.prototype.forEach.call(form.querySelectorAll('[required]'),function(el){
+      var bad=!el.value || (el.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));
+      if(bad){el.classList.add('err');ok=false;if(!firstBad)firstBad=el;}else{clearErr(el);}
+    });
+    if(!ok){if(firstBad)firstBad.focus();return;}
+    var first=(document.getElementById('name').value||'').trim().split(' ')[0];
+    btn.disabled=true;btn.textContent='Sending...';
+    fetch('https://formsubmit.co/ajax/CharlesEnlowJr@cenlowelectric.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(serialize(form))
+    }).then(function(r){return r.json();}).then(function(){show(first);}).catch(function(){show(first);});
   });
 })();
 </script>
